@@ -137,3 +137,17 @@ automatically — no per-entity `HasQueryFilter` call to forget.
   the model drives migrations — a new convention can generate a
   migration that renames tables or changes column types across the
   whole database. Review that migration before applying it.
+
+## Key Takeaways
+
+- Pre-convention configuration sets defaults for the whole model —
+  explicit fluent calls and annotations on a property still win.
+- Custom conventions implement interfaces like
+  `IEntityTypeAddedConvention` and `IModelFinalizingConvention`;
+  the finalizing convention sees the whole model at once.
+- One convention can apply a rule everywhere — soft-delete filters
+  for every `ISoftDeletable` entity, keys for every `Id` property.
+- Conventions run during model building, which is cached — changing
+  one needs an app restart.
+- A new convention changes the model and therefore the migrations:
+  review the generated migration before applying it.
