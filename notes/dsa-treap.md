@@ -151,3 +151,16 @@ where a plain list would be O(n) per operation.
 - .NET has no built-in treap — `SortedSet<T>` is a red-black tree
   and cannot split/merge. A treap is one of the few balanced trees
   worth hand-rolling when the problem needs its operations.
+
+## Key Takeaways
+
+- Split and merge are the only primitives a treap needs — insert,
+  delete, search and order statistics are all built on them.
+- Random priorities make the tree balanced in expectation, so every
+  operation is O(log n) expected with no rotation cases to memorize.
+- Subtree sizes turn a treap into an order-statistics tree: kth
+  element and rank are O(log n) walks.
+- An implicit treap (split by index, not by key) is a balanced
+  sequence with O(log n) insert, delete, reverse and range queries.
+- .NET has no built-in treap — hand-roll one when the problem needs
+  split/merge or order statistics on a changing set.
