@@ -120,3 +120,16 @@ two numbers below it fits in a signed 64-bit integer — so `long`
 arithmetic never overflows. `998_244_353` is the other common choice:
 it is also prime, and it is NTT-friendly (it equals `119 · 2^23 + 1`),
 which is why number-theoretic-transform solutions use it.
+
+## Key Takeaways
+
+- Addition, subtraction and multiplication work directly under the
+  modulus; division does not — multiply by the modular inverse.
+- For a prime modulus, the inverse is `b^(p-2) mod p`; for any
+  modulus coprime to `b`, the extended Euclidean algorithm finds it.
+- Precompute factorials and inverse factorials once, then every
+  `nCr mod p` query is O(1).
+- In C# the `%` operator can return a negative result — normalize
+  with `(x % m + m) % m` after subtractions.
+- 1,000,000,007 is prime, fits in `int`, and products below it fit
+  in `long` — which is why it is the default modulus.
