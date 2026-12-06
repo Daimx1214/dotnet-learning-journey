@@ -102,3 +102,17 @@ required.
 - Interview problems that explicitly ask for O(1) space.
 - Anywhere the threshold is a strict majority or `n / k` — the
   generalization covers all of them with the same two-pass shape.
+
+## Key Takeaways
+
+- Cancellation is the whole idea: pair each majority occurrence
+  with a different element and the majority still stands at the end.
+- One pass finds a candidate, a second pass verifies it — the
+  verification pass is mandatory, because pass 1 always produces a
+  candidate.
+- The `n / 3` version keeps two candidates; in general, finding
+  elements above `n / k` needs `k - 1` candidates.
+- O(n) time and O(1) space — no hashmap, no sorting, no extra
+  memory.
+- The natural fit is streaming data, where storing counts is not
+  an option.
