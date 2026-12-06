@@ -131,3 +131,17 @@ protected override Task HandleChallengeAsync(AuthenticationProperties properties
 - A custom handler authenticates; it does not authorize. Pair it
   with policies or resource-based authorization for per-resource
   decisions.
+
+## Key Takeaways
+
+- Derive from `AuthenticationHandler<TOptions>`, validate the
+  credential in `HandleAuthenticateAsync`, and return a ticket on
+  success.
+- `NoResult()` means the credential is absent (other schemes may
+  try); `Fail()` means it was present and wrong.
+- Compare secrets with `CryptographicOperations.FixedTimeEquals`,
+  never with `==`.
+- Override `HandleChallengeAsync` to control the 401 response —
+  usually a `WWW-Authenticate` header and JSON, not a login redirect.
+- A handler authenticates; pair it with policies or resource-based
+  authorization for per-resource decisions.
