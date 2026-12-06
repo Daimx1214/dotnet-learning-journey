@@ -124,3 +124,16 @@ speed:
 - Mark a cell rotten the moment it is enqueued, not when it is
   dequeued — otherwise the same cell can be enqueued several times
   from different neighbours.
+
+## Key Takeaways
+
+- Multi-source BFS starts the queue with every rotten orange, so
+  the BFS level is exactly the minute a cell rots.
+- Count fresh oranges up front — if there are none, the answer is 0
+  without any BFS.
+- Increment the minute only when at least one orange rotted in the
+  level, or a trailing empty level adds a phantom minute.
+- Mark a cell rotten when it is enqueued, not when it is dequeued,
+  so it is never enqueued twice.
+- Any fresh orange left when the queue empties means the answer is
+  `-1`.
