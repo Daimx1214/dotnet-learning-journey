@@ -103,3 +103,16 @@ falls inside it. Use it when the input has heavy duplication.
 Quickselect mutates the input array — copy it first if the order
 matters. And when `k` is small and the input is a stream rather
 than an array, a heap of size `k` is the better tool.
+
+## Key Takeaways
+
+- Partition once, then recurse into only the side that contains
+  `k` — the work sums to O(n) on average.
+- A random pivot (or median of three) is the practical default;
+  median of medians gives O(n) worst case at a high constant cost.
+- With heavy duplication, use a three-way partition so `k` can land
+  inside the equal block and return immediately.
+- Quickselect mutates the input array — copy it first when the
+  order matters.
+- For streaming top-k, a heap of size `k` is the better tool; for a
+  static array, quickselect wins.
