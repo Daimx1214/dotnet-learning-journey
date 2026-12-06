@@ -106,3 +106,17 @@ a migration that copies data once. For routine, high-volume data
 movement, use SSIS, replication, or an application-level sync
 instead — linked servers are a query feature, not a data pipeline,
 and they couple the two servers' availability together.
+
+## Key Takeaways
+
+- A linked server exposes a remote data source through four-part
+  names, so one query can join local and remote tables.
+- `OPENQUERY` runs the whole query remotely — use it when the
+  remote side should filter or aggregate a large table.
+- The classic trap is a four-part join that downloads millions of
+  remote rows to filter locally.
+- Cross-server writes inside a transaction promote to a distributed
+  transaction, which needs MSDTC running on both servers.
+- Linked servers are a query feature for occasional reads, not a
+  data pipeline — use SSIS, replication or an app sync for routine
+  movement.
