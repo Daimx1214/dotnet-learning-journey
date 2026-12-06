@@ -125,3 +125,16 @@ needs the real database.
   container to clean up orphaned containers. It needs a free port
   and Docker socket access; disable it only if the environment
   forbids it, and clean up manually instead.
+
+## Key Takeaways
+
+- Testcontainers gives each test run a real, fresh database —
+  migrations, constraints and dialect behaviour are all tested for
+  real, which the in-memory provider cannot do.
+- A fixture starts the containers once per test class and hands
+  their connection strings to a custom `WebApplicationFactory`.
+- Keep tests independent with Respawn, per-test transactions, or a
+  fresh container per test — in that order of speed.
+- Pin image tags; `latest` moves under you and breaks the suite on
+  a random morning.
+- Docker must be running wherever the tests run, locally and in CI.
