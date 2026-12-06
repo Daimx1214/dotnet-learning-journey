@@ -124,3 +124,19 @@ function splits eager validation from lazy enumeration cleanly.
 - The helper is part of the type's public surface or needs to be
   unit-tested directly — local functions cannot be tested in
   isolation.
+
+## Key Takeaways
+
+- Local functions are real methods inside a method: they recurse,
+  support `yield`, and can be overloaded — lambdas cannot do all of
+  that.
+- A local function that captures enclosing variables allocates a
+  closure; mark it `static` when it needs no captured state.
+- Iterator local functions split eager validation from lazy
+  enumeration — the argument check runs immediately, the iteration
+  stays deferred.
+- Prefer a local function over a lambda for hot-path helpers where
+  the delegate allocation shows up, and over a private method when
+  only one method needs the helper.
+- Local functions cannot be unit-tested directly — make it a class
+  method when it needs its own tests.
