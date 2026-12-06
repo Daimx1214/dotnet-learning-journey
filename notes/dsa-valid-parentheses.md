@@ -89,3 +89,16 @@ choice here — it is the data structure the problem describes.
   expression parser pushes an opening token and pops on the matching
   closer, which is why mismatched brackets are a syntax error in
   every language.
+
+## Key Takeaways
+
+- A stack is not an implementation choice here — brackets close in
+  last-in-first-out order, which is exactly what a stack is.
+- A counter cannot work: it counts brackets but cannot remember
+  which kind is open, so `([)]` would wrongly pass.
+- One pass, O(n) time and O(n) space; the stack depth is the
+  nesting depth.
+- The string is valid only if the stack is empty at the end — an
+  unclosed opener is just as invalid as a mismatched closer.
+- The same check, generalized to tokens, is how real parsers
+  reject mismatched brackets.
