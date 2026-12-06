@@ -125,3 +125,16 @@ For 64-bit integers the standard choice is the first 12 primes
   any practical threshold (e.g. 40 rounds → error below 2^-80).
 - For small `n` (below ~10^6), a sieve or trial division is simpler
   and faster. Miller-Rabin pays off once `n` is large.
+
+## Key Takeaways
+
+- Fermat's test alone is not enough — Carmichael numbers like 561
+  pass it for every base.
+- Miller-Rabin checks the square-root chain of `a^(n-1)`; a witness
+  proves compositeness, and a composite has witnesses for at least
+  3/4 of all bases.
+- Fixed base sets are deterministic: {2, 7, 61} decides every
+  integer below 2^32.
+- 561 is caught by base 2; 2047 fools base 2 but not bases 7 and 61.
+- Watch modular-multiplication overflow — use `ulong` below 2^32
+  and `BigInteger` or 128-bit math above it.
