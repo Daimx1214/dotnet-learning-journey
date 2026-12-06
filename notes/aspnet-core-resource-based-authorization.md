@@ -154,3 +154,18 @@ require the `Editor` policy *and* pass the resource check.
   `context.Succeed` denies access — the safe default. Make sure
   every legitimate case has a `Succeed` path, or the feature will
   look broken rather than secure.
+
+## Key Takeaways
+
+- Policy-based authorization decides from the user alone;
+  resource-based authorization decides from the user *and* the
+  resource — ownership needs the second kind.
+- Load the resource first, then authorize: a missing document
+  returns 404 instead of leaking its existence through a 403.
+- Return `Forbid()` (403), not `Unauthorized()` (401) — the user is
+  authenticated, just not allowed.
+- A handler that never calls `context.Succeed` denies access, which
+  is the safe default — make sure every legitimate case has a
+  `Succeed` path.
+- Authorization handlers are singletons: keep no per-request state
+  in them.
