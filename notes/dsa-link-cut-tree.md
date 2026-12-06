@@ -121,3 +121,16 @@ static Node FindRoot(Node v)
 - If the problem only needs connectivity (no path aggregates), a
   simpler dynamic-connectivity structure or offline divide-and-conquer
   (segment tree over time + rollback DSU) is usually the better call.
+
+## Key Takeaways
+
+- A link-cut tree maintains a dynamic forest: edges can be added
+  and removed while path queries keep working in O(log n) amortized.
+- `Access(v)` exposes the root-to-`v` path as one splay tree; link,
+  cut, reroot and path aggregates are all built on it.
+- The lazy reverse flag is what makes rerooting possible — it flips
+  a whole preferred path in O(1).
+- Use HLD for a static tree (simpler, faster); reach for an LCT
+  only when the tree itself changes between queries.
+- The `IsRoot` test — distinguishing splay parents from path
+  parents — is the detail most implementations get wrong.
