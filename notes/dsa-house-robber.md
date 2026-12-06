@@ -106,3 +106,16 @@ or two positions, the DP table is one row and the space is O(1).
 The hard part is never the code — it is naming the state so the
 recurrence is obvious. Here the state is "best total so far", and
 the recurrence writes itself.
+
+## Key Takeaways
+
+- The state is "best total so far": `dp[i] = max(dp[i-1],
+  dp[i-2] + nums[i])` — skip the house, or rob it and skip its
+  neighbour.
+- Only the previous two values are needed, so the space is O(1).
+- The circular variant splits into two linear cases: skip the last
+  house, or skip the first.
+- House Robber is the template for every "take it or skip it"
+  problem — climbing stairs, delete and earn, paint house.
+- The hard part is naming the state so the recurrence writes
+  itself; the code follows from it.
