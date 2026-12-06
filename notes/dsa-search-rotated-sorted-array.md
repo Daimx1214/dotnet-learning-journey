@@ -93,3 +93,16 @@ duplicates in this problem.
 - Finding the rotation count of an array (the index of the minimum).
 - The two-step variant — find the pivot, then binary search — is
   easier to get right and only costs one extra O(log n) pass.
+
+## Key Takeaways
+
+- After rotation, one half of the array is always sorted — find
+  which half, then check whether the target can be inside it.
+- Each step halves the range, so the search is O(log n) with O(1)
+  space.
+- The same idea finds the rotation point (the minimum) directly,
+  and from there the array is two sorted halves.
+- Duplicates break the guarantee: equal ends make the sorted half
+  unknowable, and the worst case degrades to O(n).
+- The two-step variant — find the pivot, then binary search — is
+  easier to get right and costs only one extra O(log n) pass.
