@@ -91,3 +91,14 @@ or BFS with a queue to avoid a stack overflow.
   array instead.
 - An empty grid (0 rows) needs a guard before touching
   `grid[0].Length`.
+
+## Key Takeaways
+
+- Flood fill from every unvisited `'1'`; each island is counted
+  exactly once, when its first cell is found.
+- Marking visited cells in place keeps the extra space at O(1) —
+  use a separate visited array when the caller needs the grid.
+- Time is O(rows × cols): every cell is visited at most once.
+- Diagonals do not connect islands unless the problem says so.
+- The same pattern counts components, measures the largest island,
+  and — flooded from the border — finds enclosed regions.
